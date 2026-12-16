@@ -5,9 +5,9 @@ let packageName = "PowerSyncSQLiteCore"
 
 #if os(Linux)
 let core: Target = .binaryTarget(
-    name: "PowerSyncLinuxCore",
-    url: "https://github.com/schuch-v/powersync-sqlite-core/releases/download/swiftpm-linux-v0.5.5-pr1.1/PowerSyncLinuxCore.artifactbundle.zip",
-    checksum: "dc1dc368efa0038dfd32d8a10f6166af8a367a99498ae3b90b497e9cbe0b9214"
+    name: packageName,
+    url: "https://github.com/schuch-v/powersync-sqlite-core/releases/download/swiftpm-linux-v0.5.5-pr1.2/PowerSyncSQLiteCore.artifactbundle.zip",
+    checksum: "386eba9b87483fe6cb7c7ed7223eacfc40814149ed2a4bc40fece7a3ae72633e"
 )
 #else
 let core: Target = .binaryTarget(
