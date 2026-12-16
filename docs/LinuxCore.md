@@ -1,11 +1,13 @@
 # Use the PowerSync SQLite core wrapper on Linux
 
 With Swift 6.2 or newer, add this wrapper as a SwiftPM dependency and use its
-`PowerSyncSQLiteCore` product. On Linux, SwiftPM downloads the
-[checksum-pinned test bundle][test-release]; no local ZIP is needed. The bundle
-provides the `PowerSyncSQLiteCore` C module, the same module name as on Apple.
-Consumers that use SQLite must provide its headers and link `sqlite3`. SwiftPM
-needs `unzip` to unpack the bundle.
+`PowerSyncSQLiteCore` product. The product and its binary target have the same
+name on every platform. On Linux, SwiftPM downloads the [checksum-pinned test
+bundle][test-release]; no local ZIP is needed. Only the Linux bundle exposes the
+`PowerSyncSQLiteCore` C module, whose header includes `sqlite3.h`. Portable code
+should use its own C shim instead of importing that module. Consumers that use
+SQLite must provide its headers and link `sqlite3`. SwiftPM needs `unzip` to
+unpack the bundle.
 
 The static archives in the test bundle come from the core fork at
 `5b54a53b4abab7502071dc35aa5aafd7a7330fda`; the bundle's `provenance.json`
