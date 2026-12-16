@@ -1,8 +1,8 @@
 # Package the PowerSync SQLite core for Linux
 
 This tool prepares a [SwiftPM static library artifact][se-0482] for
-GNU/Linux x86-64 and AArch64. The versioned manifest uses the locally
-generated ZIP on Linux.
+GNU/Linux x86-64 and AArch64. The versioned manifest pins a [public test
+bundle][test-bundle] on Linux. No local ZIP is needed to consume the wrapper.
 
 ## Generate the local artifact
 
@@ -35,26 +35,26 @@ gh attestation verify path/to/archive.a \
   --source-digest 06ed37dfc14d0c013533f5acfaf2cd05e4cb4316
 ```
 
-## Use the local wrapper on Linux
+## Use the wrapper on Linux
 
-Generate and verify the ZIP at the default path before building. In a separate
-Swift package, add the wrapper checkout as a `.package(path: ...)` dependency and
-its `PowerSyncSQLiteCore` product as a target dependency. The artifact provides
-the `PowerSyncLinuxCore` C module. Consumers that use SQLite must provide its
-headers and link SQLite; for example, use a SwiftPM system library with a module
-map that links `sqlite3`. SwiftPM also needs `unzip` to unpack the local ZIP.
+In a separate Swift package, add the wrapper checkout as a `.package(path: ...)`
+dependency and its `PowerSyncSQLiteCore` product as a target dependency. The
+artifact provides the `PowerSyncLinuxCore` C module. Consumers that use SQLite
+must provide its headers and link SQLite; for example, use a SwiftPM system
+library with a module map that links `sqlite3`. SwiftPM also needs `unzip` to
+unpack the ZIP.
 
-The local manifest requires Swift 6.2 or newer. It selects the bundle by the
-host OS that evaluates the manifest, not by the build's target triple. This
-local setup was tested on native Linux x86-64. The bundle includes AArch64, but
-its final link and runtime have not been tested. Apple builds still use the
-original XCFramework.
+The Linux manifest requires Swift 6.2 or newer. It selects the bundle by the
+host OS that evaluates the manifest, not by the build's target triple. The
+wrapper was tested on native Linux x86-64. The bundle includes AArch64, but its
+final link and runtime have not been tested. Apple builds still use the original
+XCFramework.
 
-Before publishing Linux support, use a hosted bundle with a pinned checksum.
-The release workflow currently updates only `Package.swift`. It must update the
-Apple XCFramework URL and checksum in both manifests, and separately update the
-Linux bundle URL and checksum in the versioned manifest. Both assets must
-correspond to the same core version before the wrapper release is tagged.
+The public test bundle is not a wrapper release. Before tagging a wrapper
+release, the release workflow must update the Apple XCFramework URL and checksum
+in both manifests and separately update the Linux bundle URL and checksum in the
+versioned manifest. Both assets must correspond to the same core version.
 
 [se-0482]: https://github.com/swiftlang/swift-evolution/blob/main/proposals/0482-swiftpm-static-library-binary-target-non-apple-platforms.md
 [release]: https://github.com/powersync-ja/powersync-sqlite-core/releases/tag/v0.5.5
+[test-bundle]: https://github.com/schuch-v/powersync-sqlite-core-swift/releases/download/linux-core-v0.5.5/PowerSyncLinuxCore.artifactbundle.zip

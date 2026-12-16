@@ -4,10 +4,10 @@ import PackageDescription
 let packageName = "PowerSyncSQLiteCore"
 
 #if os(Linux)
-// Local proof: generate this ZIP with tools/linux-core/package-core.py.
 let core: Target = .binaryTarget(
     name: "PowerSyncLinuxCore",
-    path: ".build/PowerSyncLinuxCore.artifactbundle.zip"
+    url: "https://github.com/schuch-v/powersync-sqlite-core-swift/releases/download/linux-core-v0.5.5/PowerSyncLinuxCore.artifactbundle.zip",
+    checksum: "ffd3a82c679e58e4f7d34b66a09e382055caac4279b6b8f805b00ecfd2dfdd83"
 )
 #else
 let core: Target = .binaryTarget(
